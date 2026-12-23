@@ -1,0 +1,121 @@
+{
+  "Verify cart lists the added products and their total": {
+    "products": [
+      {
+        "name": "Nexus 6",
+        "price": "650"
+      },
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "total": "1010"
+  },
+  "Verify guest can add different products to the cart": {
+    "messages": {
+      "product added": "Product added"
+    },
+    "products": [
+      {
+        "name": "Nexus 6",
+        "price": "650"
+      },
+      {
+        "name": "Apple monitor 24",
+        "price": "400"
+      }
+    ],
+    "total": "1050"
+  },
+  "Verify guest can add the same product to the cart twice": {
+    "product": {
+      "name": "Samsung galaxy s6"
+    },
+    "messages": {
+      "product added": "Product added"
+    },
+    "products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      },
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "total": "720"
+  },
+  "Verify product is not in the cart when it is only viewed": {
+    "product": {
+      "name": "Samsung galaxy s6"
+    }
+  },
+  "Verify empty cart shows no products and no total": {},
+  "Verify removing a product updates the total": {
+    "products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      },
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "total": "720",
+    "removed": {
+      "name": "Samsung galaxy s6",
+      "price": "360"
+    },
+    "remaining": {
+      "products": [
+        {
+          "name": "Samsung galaxy s6",
+          "price": "360"
+        }
+      ],
+      "total": "360"
+    }
+  },
+  "Verify removing the last product empties the cart": {
+    "products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "removed": {
+      "name": "Samsung galaxy s6",
+      "price": "360"
+    }
+  },
+  "Verify cart is kept after reloading the page": {
+    "products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "total": "360"
+  },
+  "Verify customer cart is kept after logging out and in again": {
+    "products": [
+      {
+        "name": "Nexus 6",
+        "price": "650"
+      }
+    ],
+    "total": "650"
+  },
+  "Verify customer cart is hidden after logging out": {
+    "products": [
+      {
+        "name": "Nexus 6",
+        "price": "650"
+      }
+    ],
+    "total": "650"
+  }
+}

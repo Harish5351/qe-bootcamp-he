@@ -1,0 +1,8 @@
+{
+  "openLogIn": { "role": "link", "name": "Log in" },
+  "username": { "css": "#loginusername" },
+  "password": { "css": "#loginpassword" },
+  "submitLogIn": { "role": "button", "name": "Log in" },
+  "welcome": { "role": "link", "name": "Welcome {username}" },
+  "logOut": { "role": "link", "name": "Log out" }
+}

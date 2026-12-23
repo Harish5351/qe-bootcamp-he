@@ -1,0 +1,17 @@
+{
+  "form": { "css": "#orderModal" },
+  "total": { "css": "#totalm" },
+  "fieldLabels": { "css": "#orderModal .form-group label[for]" },
+  "name": { "css": "#name" },
+  "country": { "css": "#country" },
+  "city": { "css": "#city" },
+  "card": { "css": "#card" },
+  "month": { "css": "#month" },
+  "year": { "css": "#year" },
+  "purchase": { "role": "button", "name": "Purchase" },
+  "closeForm": { "css": "#orderModal .modal-footer [data-dismiss=modal]" },
+  "confirmationHeading": { "role": "heading", "name": "Thank you for your purchase!" },
+  "confirmationDetails": { "css": ".sweet-alert p.lead" },
+  "orderId": { "css": ".sweet-alert p.lead:text-matches('Id: [0-9]+')" },
+  "closeConfirmation": { "role": "button", "name": "OK" }
+}
