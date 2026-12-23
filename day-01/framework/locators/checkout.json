@@ -1,0 +1,12 @@
+{
+  "name": { "css": "#name" },
+  "country": { "css": "#country" },
+  "city": { "css": "#city" },
+  "card": { "css": "#card" },
+  "month": { "css": "#month" },
+  "year": { "css": "#year" },
+  "purchase": { "role": "button", "name": "Purchase" },
+  "confirmationHeading": { "role": "heading", "name": "Thank you for your purchase!" },
+  "confirmationDetails": { "css": ".sweet-alert p.lead" },
+  "orderId": { "css": ".sweet-alert p.lead:text-matches('Id: [0-9]+')" }
+}

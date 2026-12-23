@@ -1,0 +1,7 @@
+{
+  "name": { "css": "#tbodyid .name" },
+  "price": { "css": "#tbodyid .price-container" },
+  "description": { "css": "#more-information p" },
+  "image": { "css": "#imgp img" },
+  "addToCart": { "role": "link", "name": "Add to cart" }
+}

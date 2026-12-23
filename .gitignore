@@ -1,0 +1,14 @@
+
+# SpurQuality — contains a live credential
+.vscode/mcp.json
+
+# SpurQuality — contains a live credential
+.mcp.json
+
+# Dependencies and test output
+node_modules/
+reports/
+.playwright-mcp/
+
+# Test account details
+.env

@@ -1,0 +1,15 @@
+{
+  "Cart lists the added products and their total": {
+    "products": [
+      {
+        "name": "Nexus 6",
+        "price": "650"
+      },
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "total": "1010"
+  }
+}

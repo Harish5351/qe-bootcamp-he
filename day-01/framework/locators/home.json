@@ -1,0 +1,11 @@
+{
+  "categoriesHeader": { "role": "link", "name": "CATEGORIES" },
+  "categoryLinks": { "css": ".list-group #itemc" },
+  "categoryLink": { "role": "link", "name": "{category}" },
+  "productCards": { "css": "#tbodyid .card" },
+  "productNames": { "css": "#tbodyid .card-title" },
+  "productPrices": { "css": "#tbodyid .card h5" },
+  "productDescriptions": { "css": "#tbodyid .card-text" },
+  "productImages": { "css": "#tbodyid .card img" },
+  "productLink": { "role": "link", "name": "{product}" }
+}
