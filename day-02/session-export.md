@@ -2,8 +2,8 @@
 
 This is a cleaned-up copy of the Claude Code session for Day 2 (23 December 2026). It was made from Claude Code's own session log, not with `/export`.
 
-- **Included:** every message and tool call for Day 2, from writing the PRD to the commit. Open a tool call to see its input and result.
-- **Left out:** Day 1, Claude's internal reasoning, loading of tool definitions, and the automatic summary made when the session became too long.
+- **Included:** every message and tool call for Day 2, from writing the PRD to the first commit, and then adding the test cases to RAG. Open a tool call to see its input and result.
+- **Left out:** Day 1, opening the pull requests, making this export, Claude's internal reasoning, loading of tool definitions, and the automatic summary made when the session became too long.
 - **Shortened:** long tool inputs and results are cut and marked "[shortened]".
 - **Replaced with placeholders:** email addresses, the SpurQuality key, the test account login, and some personal and account names.
 
@@ -7483,3 +7483,706 @@ Day 2 is committed and pushed to [day-02-requirements](https://github.com/Harish
 I can open the two pull requests for you, if the GitHub command line tool is installed and signed in here. Otherwise I'll give you the links and text to paste. I wouldn't merge anything.
 
 Shall I open one pull request for Day 1 into `main`, and one for Day 2 into the Day 1 branch, in your GitHub repo?
+
+## Step 6, continued: add the test cases to RAG
+
+**User:**
+
+> using spurquality mcp we have to add this to spurquality that we left to add before as we are not aware abot RAG but i got to know now, so we can add it there
+
+**Claude:**
+
+Now that you've covered RAG, I'll add the 9 test cases to finish step 6. I'm loading the ingest tool and checking how the stories were added, so these match.
+
+<details>
+<summary>Tool call: Bash: See how the stories were ingested earlier</summary>
+
+Input:
+
+```
+grep -n -A45 'Tool call: spurquality-qa-agents / qa_ingest' day-02/session-export.md | grep -A45 'ST-00[78]' | cut -c1-600 | head -60; git status --short --branch
+```
+
+Result:
+
+````
+1964- "story_id": "DMHE-ST-007"
+1965-}
+1966-```
+1967-
+1968-Result:
+1969-
+1970-```
+1971-{
+1972- "status": "success",
+1973- "source_ref": "story:DMHE-ST-007",
+1974- "source_title": "DMHE-ST-007",
+1975- "chunks_total": 1,
+1976- "inserted": 0,
+1977- "updated": 1,
+1978- "boundary": "STOP — report the ingestion result to the user and wait for direction. [Token usage] qa_ingest: 110 tokens (payload 60 | RAG 0 | methodology 34 | MCP overhead 26). Saved ~70 (39%) vs. manual. Pipeline this session: 16,054 consumed, ~13,944 saved (46%).",
+1979- "token_summary": "[Token usage] qa_ingest: 110 tokens (payload 60 | RAG 0 | methodology 34 | MCP overhead 26). Saved ~70 (39%) vs. manual. Pipeline this session: 16,054 consumed, ~13,944 saved (46%).",
+1980- "token_usage": {
+1981-  "tool": "qa_ingest",
+1982-  "payload_tokens": 60,
+1983-  "input_tokens": 50,
+1984-  "total_with_mcp_tokens": 110,
+1985-  "rag_context_tokens": 0,
+1986-  "genuine_methodology_tokens": 34,
+1987-  "mcp_overhead_tokens": 26,
+1988-  "baseline_tokens_estimated": 180,
+1989-  "savings_tokens_estimated": 70,
+1990-  "savings_pct_estimated": 39,
+1991-  "baseline_method": "3× payload proxy (no RAG chunks) + 34 genuine methodology (live)",
+1992-  "pipeline_tokens_so_far": 16054,
+1993-  "pipeline_savings_so_far": 13944,
+1994-  "pipeline_savings_pct": 46,
+1995-  "note": "genuine_methodology_tokens = payload - RAG chunks - MCP infrastructure (status/session_context/retrieval_status/chunk metadata). baseline = rag_tokens × 3 (doc-context ratio) + genuine methodology. Savings are conservative — actual reduction is higher for multi-step pipelines."
+1996- }
+1997-}
+1998-```
+1999-
+2000-</details>
+2001-
+2002-<details>
+2003:<summary>Tool call: spurquality-qa-agents / qa_ingest</summary>
+2004-
+2005-Input:
+2006-
+2007-```
+2008-{
+2009- "story_id": "DMHE-ST-008"
+2010-}
+2011-```
+2012-
+2013-Result:
+2014-
+2015-```
+2016-{
+2017- "status": "success",
+2018- "source_ref": "story:DMHE-ST-008",
+2019- "source_title": "DMHE-ST-008",
+2020- "chunks_to
+... [shortened, 346 more characters]
+````
+
+</details>
+
+**Claude:**
+
+Each test case can be added by its ID. I'm doing the first one alone to check it works.
+
+<details>
+<summary>Tool call: spurquality-qa-agents / qa_ingest</summary>
+
+Input:
+
+```
+{
+ "tc_id": "DMHE-TC-001"
+}
+```
+
+Result:
+
+```
+{
+ "status": "success",
+ "id": "DMHE-TC-001",
+ "type": "test_case",
+ "chunks": 1,
+ "inserted": 0,
+ "updated": 1,
+ "boundary": "STOP — report the ingestion result to the user and wait for direction. [Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 30,654 consumed, ~26,252 saved (46%).",
+ "token_summary": "[Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 30,654 consumed, ~26,252 saved (46%).",
+ "token_usage": {
+  "tool": "qa_ingest",
+  "payload_tokens": 53,
+  "input_tokens": 50,
+  "total_with_mcp_tokens": 103,
+  "rag_context_tokens": 0,
+  "genuine_methodology_tokens": 27,
+  "mcp_overhead_tokens": 26,
+  "baseline_tokens_estimated": 159,
+  "savings_tokens_estimated": 56,
+  "savings_pct_estimated": 35,
+  "baseline_method": "3× payload proxy (no RAG chunks) + 27 genuine methodology (live)",
+  "pipeline_tokens_so_far": 30654,
+  "pipeline_savings_so_far": 26252,
+  "pipeline_savings_pct": 46,
+  "note": "genuine_methodology_tokens = payload - RAG chunks - MCP infrastructure (status/session_context/retrieval_status/chunk metadata). baseline = rag_tokens × 3 (doc-context ratio) + genuine methodology. Savings are conservative — actual reduction is higher for multi-step pipelines."
+ }
+}
+```
+
+</details>
+
+**Claude:**
+
+The first one worked. Now the other eight.
+
+<details>
+<summary>Tool call: spurquality-qa-agents / qa_ingest</summary>
+
+Input:
+
+```
+{
+ "tc_id": "DMHE-TC-002"
+}
+```
+
+Result:
+
+```
+{
+ "status": "success",
+ "id": "DMHE-TC-002",
+ "type": "test_case",
+ "chunks": 1,
+ "inserted": 0,
+ "updated": 1,
+ "boundary": "STOP — report the ingestion result to the user and wait for direction. [Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 30,757 consumed, ~26,308 saved (46%).",
+ "token_summary": "[Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 30,757 consumed, ~26,308 saved (46%).",
+ "token_usage": {
+  "tool": "qa_ingest",
+  "payload_tokens": 53,
+  "input_tokens": 50,
+  "total_with_mcp_tokens": 103,
+  "rag_context_tokens": 0,
+  "genuine_methodology_tokens": 27,
+  "mcp_overhead_tokens": 26,
+  "baseline_tokens_estimated": 159,
+  "savings_tokens_estimated": 56,
+  "savings_pct_estimated": 35,
+  "baseline_method": "3× payload proxy (no RAG chunks) + 27 genuine methodology (live)",
+  "pipeline_tokens_so_far": 30757,
+  "pipeline_savings_so_far": 26308,
+  "pipeline_savings_pct": 46,
+  "note": "genuine_methodology_tokens = payload - RAG chunks - MCP infrastructure (status/session_context/retrieval_status/chunk metadata). baseline = rag_tokens × 3 (doc-context ratio) + genuine methodology. Savings are conservative — actual reduction is higher for multi-step pipelines."
+ }
+}
+```
+
+</details>
+
+<details>
+<summary>Tool call: spurquality-qa-agents / qa_ingest</summary>
+
+Input:
+
+```
+{
+ "tc_id": "DMHE-TC-003"
+}
+```
+
+Result:
+
+```
+{
+ "status": "success",
+ "id": "DMHE-TC-003",
+ "type": "test_case",
+ "chunks": 1,
+ "inserted": 0,
+ "updated": 1,
+ "boundary": "STOP — report the ingestion result to the user and wait for direction. [Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 30,860 consumed, ~26,364 saved (46%).",
+ "token_summary": "[Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 30,860 consumed, ~26,364 saved (46%).",
+ "token_usage": {
+  "tool": "qa_ingest",
+  "payload_tokens": 53,
+  "input_tokens": 50,
+  "total_with_mcp_tokens": 103,
+  "rag_context_tokens": 0,
+  "genuine_methodology_tokens": 27,
+  "mcp_overhead_tokens": 26,
+  "baseline_tokens_estimated": 159,
+  "savings_tokens_estimated": 56,
+  "savings_pct_estimated": 35,
+  "baseline_method": "3× payload proxy (no RAG chunks) + 27 genuine methodology (live)",
+  "pipeline_tokens_so_far": 30860,
+  "pipeline_savings_so_far": 26364,
+  "pipeline_savings_pct": 46,
+  "note": "genuine_methodology_tokens = payload - RAG chunks - MCP infrastructure (status/session_context/retrieval_status/chunk metadata). baseline = rag_tokens × 3 (doc-context ratio) + genuine methodology. Savings are conservative — actual reduction is higher for multi-step pipelines."
+ }
+}
+```
+
+</details>
+
+<details>
+<summary>Tool call: spurquality-qa-agents / qa_ingest</summary>
+
+Input:
+
+```
+{
+ "tc_id": "DMHE-TC-004"
+}
+```
+
+Result:
+
+```
+{
+ "status": "success",
+ "id": "DMHE-TC-004",
+ "type": "test_case",
+ "chunks": 1,
+ "inserted": 0,
+ "updated": 1,
+ "boundary": "STOP — report the ingestion result to the user and wait for direction. [Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 30,963 consumed, ~26,420 saved (46%).",
+ "token_summary": "[Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 30,963 consumed, ~26,420 saved (46%).",
+ "token_usage": {
+  "tool": "qa_ingest",
+  "payload_tokens": 53,
+  "input_tokens": 50,
+  "total_with_mcp_tokens": 103,
+  "rag_context_tokens": 0,
+  "genuine_methodology_tokens": 27,
+  "mcp_overhead_tokens": 26,
+  "baseline_tokens_estimated": 159,
+  "savings_tokens_estimated": 56,
+  "savings_pct_estimated": 35,
+  "baseline_method": "3× payload proxy (no RAG chunks) + 27 genuine methodology (live)",
+  "pipeline_tokens_so_far": 30963,
+  "pipeline_savings_so_far": 26420,
+  "pipeline_savings_pct": 46,
+  "note": "genuine_methodology_tokens = payload - RAG chunks - MCP infrastructure (status/session_context/retrieval_status/chunk metadata). baseline = rag_tokens × 3 (doc-context ratio) + genuine methodology. Savings are conservative — actual reduction is higher for multi-step pipelines."
+ }
+}
+```
+
+</details>
+
+<details>
+<summary>Tool call: spurquality-qa-agents / qa_ingest</summary>
+
+Input:
+
+```
+{
+ "tc_id": "DMHE-TC-005"
+}
+```
+
+Result:
+
+```
+{
+ "status": "success",
+ "id": "DMHE-TC-005",
+ "type": "test_case",
+ "chunks": 1,
+ "inserted": 0,
+ "updated": 1,
+ "boundary": "STOP — report the ingestion result to the user and wait for direction. [Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 31,066 consumed, ~26,476 saved (46%).",
+ "token_summary": "[Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 31,066 consumed, ~26,476 saved (46%).",
+ "token_usage": {
+  "tool": "qa_ingest",
+  "payload_tokens": 53,
+  "input_tokens": 50,
+  "total_with_mcp_tokens": 103,
+  "rag_context_tokens": 0,
+  "genuine_methodology_tokens": 27,
+  "mcp_overhead_tokens": 26,
+  "baseline_tokens_estimated": 159,
+  "savings_tokens_estimated": 56,
+  "savings_pct_estimated": 35,
+  "baseline_method": "3× payload proxy (no RAG chunks) + 27 genuine methodology (live)",
+  "pipeline_tokens_so_far": 31066,
+  "pipeline_savings_so_far": 26476,
+  "pipeline_savings_pct": 46,
+  "note": "genuine_methodology_tokens = payload - RAG chunks - MCP infrastructure (status/session_context/retrieval_status/chunk metadata). baseline = rag_tokens × 3 (doc-context ratio) + genuine methodology. Savings are conservative — actual reduction is higher for multi-step pipelines."
+ }
+}
+```
+
+</details>
+
+<details>
+<summary>Tool call: spurquality-qa-agents / qa_ingest</summary>
+
+Input:
+
+```
+{
+ "tc_id": "DMHE-TC-006"
+}
+```
+
+Result:
+
+```
+{
+ "status": "success",
+ "id": "DMHE-TC-006",
+ "type": "test_case",
+ "chunks": 1,
+ "inserted": 0,
+ "updated": 1,
+ "boundary": "STOP — report the ingestion result to the user and wait for direction. [Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 31,169 consumed, ~26,532 saved (46%).",
+ "token_summary": "[Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 31,169 consumed, ~26,532 saved (46%).",
+ "token_usage": {
+  "tool": "qa_ingest",
+  "payload_tokens": 53,
+  "input_tokens": 50,
+  "total_with_mcp_tokens": 103,
+  "rag_context_tokens": 0,
+  "genuine_methodology_tokens": 27,
+  "mcp_overhead_tokens": 26,
+  "baseline_tokens_estimated": 159,
+  "savings_tokens_estimated": 56,
+  "savings_pct_estimated": 35,
+  "baseline_method": "3× payload proxy (no RAG chunks) + 27 genuine methodology (live)",
+  "pipeline_tokens_so_far": 31169,
+  "pipeline_savings_so_far": 26532,
+  "pipeline_savings_pct": 46,
+  "note": "genuine_methodology_tokens = payload - RAG chunks - MCP infrastructure (status/session_context/retrieval_status/chunk metadata). baseline = rag_tokens × 3 (doc-context ratio) + genuine methodology. Savings are conservative — actual reduction is higher for multi-step pipelines."
+ }
+}
+```
+
+</details>
+
+<details>
+<summary>Tool call: spurquality-qa-agents / qa_ingest</summary>
+
+Input:
+
+```
+{
+ "tc_id": "DMHE-TC-007"
+}
+```
+
+Result:
+
+```
+{
+ "status": "success",
+ "id": "DMHE-TC-007",
+ "type": "test_case",
+ "chunks": 1,
+ "inserted": 0,
+ "updated": 1,
+ "boundary": "STOP — report the ingestion result to the user and wait for direction. [Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 31,272 consumed, ~26,588 saved (46%).",
+ "token_summary": "[Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 31,272 consumed, ~26,588 saved (46%).",
+ "token_usage": {
+  "tool": "qa_ingest",
+  "payload_tokens": 53,
+  "input_tokens": 50,
+  "total_with_mcp_tokens": 103,
+  "rag_context_tokens": 0,
+  "genuine_methodology_tokens": 27,
+  "mcp_overhead_tokens": 26,
+  "baseline_tokens_estimated": 159,
+  "savings_tokens_estimated": 56,
+  "savings_pct_estimated": 35,
+  "baseline_method": "3× payload proxy (no RAG chunks) + 27 genuine methodology (live)",
+  "pipeline_tokens_so_far": 31272,
+  "pipeline_savings_so_far": 26588,
+  "pipeline_savings_pct": 46,
+  "note": "genuine_methodology_tokens = payload - RAG chunks - MCP infrastructure (status/session_context/retrieval_status/chunk metadata). baseline = rag_tokens × 3 (doc-context ratio) + genuine methodology. Savings are conservative — actual reduction is higher for multi-step pipelines."
+ }
+}
+```
+
+</details>
+
+<details>
+<summary>Tool call: spurquality-qa-agents / qa_ingest</summary>
+
+Input:
+
+```
+{
+ "tc_id": "DMHE-TC-008"
+}
+```
+
+Result:
+
+```
+{
+ "status": "success",
+ "id": "DMHE-TC-008",
+ "type": "test_case",
+ "chunks": 1,
+ "inserted": 0,
+ "updated": 1,
+ "boundary": "STOP — report the ingestion result to the user and wait for direction. [Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 31,375 consumed, ~26,644 saved (46%).",
+ "token_summary": "[Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 31,375 consumed, ~26,644 saved (46%).",
+ "token_usage": {
+  "tool": "qa_ingest",
+  "payload_tokens": 53,
+  "input_tokens": 50,
+  "total_with_mcp_tokens": 103,
+  "rag_context_tokens": 0,
+  "genuine_methodology_tokens": 27,
+  "mcp_overhead_tokens": 26,
+  "baseline_tokens_estimated": 159,
+  "savings_tokens_estimated": 56,
+  "savings_pct_estimated": 35,
+  "baseline_method": "3× payload proxy (no RAG chunks) + 27 genuine methodology (live)",
+  "pipeline_tokens_so_far": 31375,
+  "pipeline_savings_so_far": 26644,
+  "pipeline_savings_pct": 46,
+  "note": "genuine_methodology_tokens = payload - RAG chunks - MCP infrastructure (status/session_context/retrieval_status/chunk metadata). baseline = rag_tokens × 3 (doc-context ratio) + genuine methodology. Savings are conservative — actual reduction is higher for multi-step pipelines."
+ }
+}
+```
+
+</details>
+
+<details>
+<summary>Tool call: spurquality-qa-agents / qa_ingest</summary>
+
+Input:
+
+```
+{
+ "tc_id": "DMHE-TC-009"
+}
+```
+
+Result:
+
+```
+{
+ "status": "success",
+ "id": "DMHE-TC-009",
+ "type": "test_case",
+ "chunks": 1,
+ "inserted": 0,
+ "updated": 1,
+ "boundary": "STOP — report the ingestion result to the user and wait for direction. [Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 31,478 consumed, ~26,700 saved (46%).",
+ "token_summary": "[Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 31,478 consumed, ~26,700 saved (46%).",
+ "token_usage": {
+  "tool": "qa_ingest",
+  "payload_tokens": 53,
+  "input_tokens": 50,
+  "total_with_mcp_tokens": 103,
+  "rag_context_tokens": 0,
+  "genuine_methodology_tokens": 27,
+  "mcp_overhead_tokens": 26,
+  "baseline_tokens_estimated": 159,
+  "savings_tokens_estimated": 56,
+  "savings_pct_estimated": 35,
+  "baseline_method": "3× payload proxy (no RAG chunks) + 27 genuine methodology (live)",
+  "pipeline_tokens_so_far": 31478,
+  "pipeline_savings_so_far": 26700,
+  "pipeline_savings_pct": 46,
+  "note": "genuine_methodology_tokens = payload - RAG chunks - MCP infrastructure (status/session_context/retrieval_status/chunk metadata). baseline = rag_tokens × 3 (doc-context ratio) + genuine methodology. Savings are conservative — actual reduction is higher for multi-step pipelines."
+ }
+}
+```
+
+</details>
+
+**Claude:**
+
+All nine went in. I'm updating the status in the Day 2 README.
+
+<details>
+<summary>Tool call: Bash: Mark step 6 as done in the Day 2 README</summary>
+
+Input:
+
+```
+sed -i 's/| Uploaded\. Not added to RAG yet |/| Done |/' day-02/README.md && git diff -U0 day-02/README.md 2>/dev/null; grep -n 'RAG' day-02/README.md; git status --short
+```
+
+Result:
+
+```
+diff --git a/day-02/README.md b/day-02/README.md
+index 39ac3ae..bd41e77 100644
+--- a/day-02/README.md
++++ b/day-02/README.md
+@@ -14 +14 @@ Project: DemoBlaze-07-HE (DMHE). The work was done with Claude Code.
+-| 6. Upload the approved test cases and add them to RAG | Uploaded. Not added to RAG yet |
++| 6. Upload the approved test cases and add them to RAG | Done |
+9:| 1. Create the PRD and add it to RAG | Done |
+12:| 4. Create epics and stories, and add them to RAG | Done |
+14:| 6. Upload the approved test cases and add them to RAG | Done |
+50:The [PRD](demoblaze-prd.md) was first added to RAG as version 1.0. These questions were then asked with `qa_ask`:
+ M day-02/README.md
+```
+
+</details>
+
+**Claude:**
+
+All 9 test cases, DMHE-TC-001 to DMHE-TC-009, are now in the RAG knowledge base. Each one was reported as a success. That finishes step 6, so **all 8 Day 2 lab steps are done**.
+
+I haven't tested yet whether RAG finds them when you ask a question, because the ingest tool says to stop and report first.
+
+I marked step 6 as done in the [Day 2 README](day-02/README.md), but that change isn't committed yet. The session export ends before this step, so it doesn't show the test cases being added.
+
+**Day 2 pull request:** in the description I gave you, remove the line `- Adding the test cases to RAG` under "Not done yet", because it's done now.
+
+<details>
+<summary>Token usage</summary>
+
+- DMHE-TC-001: [Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 30,654 consumed, ~26,252 saved (46%).
+- DMHE-TC-002: [Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 30,757 consumed, ~26,308 saved (46%).
+- DMHE-TC-003: [Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 30,860 consumed, ~26,364 saved (46%).
+- DMHE-TC-004: [Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 30,963 consumed, ~26,420 saved (46%).
+- DMHE-TC-005: [Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 31,066 consumed, ~26,476 saved (46%).
+- DMHE-TC-006: [Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 31,169 consumed, ~26,532 saved (46%).
+- DMHE-TC-007: [Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 31,272 consumed, ~26,588 saved (46%).
+- DMHE-TC-008: [Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 31,375 consumed, ~26,644 saved (46%).
+- DMHE-TC-009: [Token usage] qa_ingest: 103 tokens (payload 53 | RAG 0 | methodology 27 | MCP overhead 26). Saved ~56 (35%) vs. manual. Pipeline this session: 31,478 consumed, ~26,700 saved (46%).
+
+</details>
+
+Shall I ask RAG one question to check that it finds the new test cases, add this step to the session export, then commit both files and push them to the `day-02-requirements` branch in your public GitHub repo?
+
+## Check that RAG finds the test cases
+
+**User:**
+
+> yes check RAG, update the export, commit and push
+
+<details>
+<summary>Tool call: spurquality-qa-agents / qa_ask</summary>
+
+Input:
+
+```
+{
+ "question": "Which test cases check that log in is rejected, and what message does each one expect?",
+ "module": "Account",
+ "persona": "qa"
+}
+```
+
+Result:
+
+```
+{
+ "synthesis_instruction": "Write a clear, natural-language answer to the question: \"Which test cases check that log in is rejected, and what message does each one expect?\". Use the context chunks below as your only source. Persona focus: testable claims, acceptance criteria, edge cases, coverage gaps, validation rules. Style: test-oriented - highlight assertions and negative scenarios. Do NOT display raw chunk text verbatim — synthesise the information into a fluent explanation. Cite the source_file for any specific claim.",
+ "retrieval_status": {
+  "confidence": "OK",
+  "chunks_retrieved": 10,
+  "total_db_chunks": 24,
+  "retrieved_at": "2026-12-23T13:20:28.594049+00:00",
+  "vector_backend": "pgvector"
+ },
+ "persona_meta": {
+  "label": "QA Engineer",
+  "focus": "testable claims, acceptance criteria, edge cases, coverage gaps, validation rules",
+  "style": "test-oriented - highlight assertions and negative scenarios"
+ },
+ "warnings": [],
+ "context": [
+  {
+   "rank": 1,
+   "chunk_text": "Test Case ID: DMHE-TC-004\n\nSummary:\nVerify log in is rejected when the password is empty\n\nPreconditions:\n- Test account exists and visitor is logged out",
+   "truncated": false,
+   "section_heading": "",
+   "source_file": "test_case:DMHE-TC-004",
+   "similarity": 0.6079,
+   "via_fallback": false,
+   "via_constraint_boost": false,
+   "is_constraint_section": false
+  },
+  {
+   "rank": 2,
+   "chunk_text": "Test Case ID: DMHE-TC-002\n\nSummary:\nVerify log in is rejected when both details are empty\n\nPreconditions:\n- Visitor is logged out",
+   "truncated": false,
+   "section_heading": "",
+   "source_file": "test_case:DMHE-TC-002",
+   "similarity": 0.6022,
+   "via_fallback": false,
+   "via_constraint_boost": false,
+   "is_constraint_section": false
+  },
+  {
+   "rank": 3,
+   "chunk_text": "Test Case ID: DMHE-TC-003\n\nSummary:\nVerify log in is rejected when the username is empty\n\nPreconditions:\n- Visitor is logged out",
+   "truncated": false,
+   "section_heading": "",
+   "source_file": "test_case:DMHE-TC-003",
+   "similarity": 0.601,
+   "via_fallback": false,
+   "via_constraint_boost": false,
+   "is_constraint_section": false
+  },
+  {
+   "rank": 4,
+   "chunk_text": "Test Case ID: DMHE-TC-006\n\nSummary:\nVerify log in is rejected for a wrong password\n\nPreconditions:\n- Test account exists and visitor is logged out",
+   "truncated": false,
+   "section_heading": "",
+   "source_file": "test_case:DMHE-TC-006",
+   "similarity": 0.5947,
+   "via_fallback": false,
+   "via_constraint_boost": false,
+   "is_constraint_section": false
+  },
+  {
+   "rank": 5,
+   "chunk_text": "Test Case ID: DMHE-TC-008\n\nSummary:\nVerify customer can log in after a failed attempt\n\nPreconditions:\n- Test account exists and visitor is logged out",
+   "truncated": false,
+   "section_heading": "",
+   "source_file": "test_case:DMHE-TC-008",
+   "similarity": 0.5804,
+   "via_fallback": false,
+   "via_constraint_boost": false,
+   "is_constraint_section": false
+  },
+  {
+   "rank": 6,
+   "chunk_text": "Test Case ID: DMHE-TC-005\n\nSummary:\nVerify log in is rejected for an unknown username\n\nPreconditions:\n- Visitor is logged out and the username is not registered",
+   "truncated": false,
+   "section_heading": "",
+   "source_file": "test_case:DMHE-TC-005",
+   "similarity": 0.5368,
+   "via_fallback": false,
+   "via_constraint_boost": false,
+   "is_constraint_section": false
+  },
+  {
+   "rank": 7,
+   "chunk_text": "Test Case ID: DMHE-TC-001\n\nSummary:\nVerify customer can log in with correct details\n\nPreconditions:\n- Test account exists and visitor is logged out",
+   "truncated": false,
+   "section_heading": "",
+   "source_file": "test_case:DMHE-TC-001",
+   "similarity": 0.5238,
+   "via_fallback": false,
+   "via_constraint_boost": false,
+   "is_constraint_section": false
+  },
+  {
+   "rank": 8,
+   "chunk_text": "Test Case ID: DMHE-TC-007\n\nSummary:\nVerify customer can log out\n\nPreconditions:\n- Customer is logged in",
+   "truncated": false,
+   "section_heading": "",
+   "source_file": "test_case:DMHE-TC-007",
+   "similarity": 0.5061,
+   "via_fallback": false,
+   "via_constraint_boost": false,
+   "is_constraint_section": false
+  },
+  {
+   "rank": 9,
+   "chunk_text": "Test Case ID: DMHE-TC-009\n\nSummary:\nVerify customer stays logged out after reloading the page\n\nPreconditions:\n- Customer is logged in",
+   "truncated": false,
+   "section_heading": "",
+   "source_file": "test_case:DMHE-TC-009",
+   "similarity": 0.4247,
+   "via_fallback": false,
+   "via_constraint_boost": false,
+   "is_constraint_section": false
+  },
+  {
+   "rank": 10,
+   "chunk_text": "**PRD-09 Order form.** The order form shows the cart total and asks for name, country, city, credit card, month and year.\n\n**PRD-10 Required order details.** Name and credit card are required. If either is empty, the message \"Please fill out Name and Creditcard.\" is shown and no order is placed.\n\n**PRD-11 Order confirmation.** A completed order shows \"Thank you for your purchase!\" with an order ID, the amount, the card number and the name. The amount equals the cart total, and the cart is then empty.\n\n### Account\n\n**PRD-12 Sign up.** A visitor can create an account with a new username and a password. The message \"Sign up successful.\" is shown. If the username is taken, the message is \"This user already exist.\"\n\n**PRD-13 Log in.** A customer can log in with the correct username and password. The menu then shows \"Welcome\" and the username.\n\n**PRD-14 Rejected log in.** Empty details give \"Please fill out Username and Password.\" An unknown username gives \"User does not exist.\" A wrong password gives \"Wrong password.\"\n\n**PRD-15 Log out.** A customer can log out. The home page opens, and Log in and Sign up are offered again.\n\n### Contact\n\n**PRD-16 Contact form.** A visitor can send a message with an email, a name and a text. The message \"Thanks for the message!!\" is shown.\n\n## 4. Out of scope\n\n- Real payments, delivery and refunds\n- Product s
+... [shortened, 1885 more characters]
+```
+
+</details>
+
+**Note added to this export:** the session log did not keep the written answer to this question. It is in the [README](README.md), under "Notes on step 6".

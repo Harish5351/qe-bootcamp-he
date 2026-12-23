@@ -11,7 +11,7 @@ Project: DemoBlaze-07-HE (DMHE). The work was done with Claude Code.
 | 3. Change and remove a requirement, re-ingest, delete outdated content | Done |
 | 4. Create epics and stories, and add them to RAG | Done |
 | 5. Analyze, generate and review test cases for one story | Done, for DMHE-ST-007 |
-| 6. Upload the approved test cases and add them to RAG | Uploaded. Not added to RAG yet |
+| 6. Upload the approved test cases and add them to RAG | Done |
 | 7. Create a test plan and an execution | Done |
 | 8. Execute the tests and record the results | Done, 9 of 9 passed |
 
@@ -77,6 +77,21 @@ Eight test cases were drafted for DMHE-ST-007 and reviewed with `qa_test_case_re
 | Minor | Nothing checked that the log out lasts | DMHE-TC-009 added |
 
 `TEST_USERNAME` and `TEST_PASSWORD` in the test cases are settings in the framework's `.env` file, which is not committed.
+
+## Notes on step 6
+
+The 9 test cases were uploaded one at a time, and later added to RAG by their IDs. To check this, `qa_ask` was asked which test cases check that log in is rejected and what message each one expects.
+
+| Test case | Checks | Expected message |
+|---|---|---|
+| DMHE-TC-002 | Both details empty | "Please fill out Username and Password." |
+| DMHE-TC-003 | Username empty | "Please fill out Username and Password." |
+| DMHE-TC-004 | Password empty | "Please fill out Username and Password." |
+| DMHE-TC-005 | Unknown username | "User does not exist." |
+| DMHE-TC-006 | Wrong password | "Wrong password." |
+
+- All 9 test cases were found, and the answer matched the PRD.
+- RAG holds only the title and preconditions of each test case, not its steps or expected results. The messages in the answer came from PRD-14.
 
 ## Notes on step 8
 
