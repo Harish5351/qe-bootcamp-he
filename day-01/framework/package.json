@@ -1,0 +1,24 @@
+{
+  "name": "qe-bootcamp-he",
+  "version": "1.0.0",
+  "description": "UI test automation for demoblaze.com with Playwright, Cucumber and TypeScript",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": "22 || 24 || >=26"
+  },
+  "scripts": {
+    "test": "tsx scripts/run-tests.ts",
+    "test:smoke": "tsx scripts/run-tests.ts --tags @smoke",
+    "test:headed": "tsx scripts/run-tests.ts --headed",
+    "typecheck": "tsc --noEmit",
+    "browsers:install": "playwright install chromium firefox webkit"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
