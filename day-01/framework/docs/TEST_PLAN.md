@@ -141,9 +141,11 @@ One person can hold more than one role.
 The framework uses Playwright, Cucumber and TypeScript. The [README](../README.md) explains how to run it and add tests.
 
 - Scenarios are written in business language, with one feature file per module.
-- New scenarios are tagged `@planned` until their steps are written. Remove the tag when a scenario passes.
+- Scenario names start with "Verify" and match the test case title. A scenario outline adds the details of each example.
+- Steps that several modules need are shared. The README lists them.
+- New scenarios are tagged `@planned` until their steps and test data are written. Remove the tag when a scenario passes.
 - `@smoke-candidate` marks scenarios recommended for the smoke test. Change it to `@smoke` once the scenario has been stable for 10 runs in a row, because CI runs `@smoke` on every push.
-- Every scenario has its test case ID as a tag. The exception is TC-001, whose existing scenario was left unchanged.
+- Every scenario has its test case ID as a tag. Test cases that are only in SpurQuality use that ID, such as `@DMHE-TC-021`. The exception is TC-001, whose existing scenario was left unchanged.
 
 While planned scenarios exist, leave them out of full runs:
 

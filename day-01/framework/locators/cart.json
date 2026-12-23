@@ -2,6 +2,7 @@
   "cartLink": { "role": "link", "name": "Cart" },
   "rows": { "css": "#tbodyid tr" },
   "productRow": { "role": "row", "name": "{product} {price} Delete" },
+  "deleteProduct": { "role": "link", "name": "Delete" },
   "total": { "css": "#totalp" },
   "placeOrder": { "role": "button", "name": "Place Order" }
 }

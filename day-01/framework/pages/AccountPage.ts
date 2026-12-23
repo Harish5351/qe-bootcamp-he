@@ -8,18 +8,28 @@ export class AccountPage extends BasePage<keyof typeof locators> {
     super(page, locators);
   }
 
-  async logIn(username: string, password: string): Promise<void> {
+  async logIn(username: string, password: string) {
     await this.locator('openLogIn').click();
     await this.fillField(this.locator('username'), username);
     await this.fillField(this.locator('password'), password);
     await this.locator('submitLogIn').click();
   }
 
-  async expectWelcome(username: string): Promise<void> {
+  /** Logs out and waits until the store offers to log in again. */
+  async logOut() {
+    // Log in is visible before the home page has loaded, but it does not work until then.
+    await Promise.all([
+      this.page.waitForEvent('domcontentloaded'),
+      this.locator('logOut').click(),
+    ]);
+    await this.expect(this.locator('openLogIn')).toBeVisible();
+  }
+
+  async expectWelcome(username: string) {
     await this.expect(this.locator('welcome', { username })).toBeVisible();
   }
 
-  async expectLogOutOffered(): Promise<void> {
+  async expectLogOutOffered() {
     await this.expect(this.locator('logOut')).toBeVisible();
     await this.expect(this.locator('openLogIn')).toBeHidden();
   }

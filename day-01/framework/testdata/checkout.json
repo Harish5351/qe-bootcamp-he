@@ -1,5 +1,26 @@
 {
-  "Guest can place an order": {
+  "Verify order form shows the cart total and asks for order details": {
+    "products": [
+      {
+        "name": "Nexus 6",
+        "price": "650"
+      },
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "total": "1010",
+    "fields": [
+      "Name:",
+      "Country:",
+      "City:",
+      "Credit card:",
+      "Month:",
+      "Year:"
+    ]
+  },
+  "Verify guest can place an order with all details": {
     "products": [
       {
         "name": "Nexus 6",
@@ -21,6 +42,102 @@
     },
     "confirmation": [
       "Amount: 1010 USD",
+      "Card Number: 0000 0000 0000 0000",
+      "Name: Test Buyer"
+    ]
+  },
+  "Verify cart is empty after a logged in customer completes an order": {
+    "products": [
+      {
+        "name": "Nexus 6",
+        "price": "650"
+      }
+    ],
+    "total": "650",
+    "order": {
+      "name": "Test Buyer",
+      "country": "Testland",
+      "city": "Testville",
+      "card": "0000 0000 0000 0000",
+      "month": "12",
+      "year": "2030"
+    },
+    "confirmation": [
+      "Amount: 650 USD",
+      "Card Number: 0000 0000 0000 0000",
+      "Name: Test Buyer"
+    ]
+  },
+  "Verify order is rejected when the name is empty": {
+    "products": [
+      {
+        "name": "Nexus 6",
+        "price": "650"
+      }
+    ],
+    "total": "650",
+    "order": {
+      "country": "Testland",
+      "city": "Testville",
+      "month": "12",
+      "year": "2030",
+      "card": "0000 0000 0000 0000"
+    },
+    "messages": {
+      "missing order details": "Please fill out Name and Creditcard."
+    }
+  },
+  "Verify order is rejected when the credit card is empty": {
+    "products": [
+      {
+        "name": "Nexus 6",
+        "price": "650"
+      }
+    ],
+    "total": "650",
+    "order": {
+      "name": "Test Buyer",
+      "country": "Testland",
+      "city": "Testville",
+      "month": "12",
+      "year": "2030"
+    },
+    "messages": {
+      "missing order details": "Please fill out Name and Creditcard."
+    }
+  },
+  "Verify order is rejected when name and credit card are empty": {
+    "products": [
+      {
+        "name": "Nexus 6",
+        "price": "650"
+      }
+    ],
+    "total": "650",
+    "order": {},
+    "messages": {
+      "missing order details": "Please fill out Name and Creditcard."
+    }
+  },
+  "Verify guest can order with only name and card after a rejected attempt": {
+    "products": [
+      {
+        "name": "Nexus 6",
+        "price": "650"
+      }
+    ],
+    "total": "650",
+    "order": {
+      "name": "Test Buyer"
+    },
+    "messages": {
+      "missing order details": "Please fill out Name and Creditcard."
+    },
+    "missingDetails": {
+      "card": "0000 0000 0000 0000"
+    },
+    "confirmation": [
+      "Amount: 650 USD",
       "Card Number: 0000 0000 0000 0000",
       "Name: Test Buyer"
     ]

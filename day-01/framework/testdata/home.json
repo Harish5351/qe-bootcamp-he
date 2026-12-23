@@ -1,8 +1,8 @@
 {
-  "Product categories are displayed": {
+  "Verify product categories are displayed": {
     "categories": ["Phones", "Laptops", "Monitors"]
   },
-  "First page of the catalogue lists products with prices": {
+  "Verify first page of the catalogue lists products with prices": {
     "products": [
       { "name": "Samsung galaxy s6", "price": "$360" },
       { "name": "Nokia lumia 1520", "price": "$820" },

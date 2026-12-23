@@ -2,8 +2,8 @@ import { Then, When } from '@cucumber/cucumber';
 import type { ProductDetails } from '../pages/ProductPage';
 import type { CustomWorld } from '../support/world';
 
-When('I open a product', async function (this: CustomWorld) {
-  await this.homePage.openProduct(this.data.get<ProductDetails>('product').name);
+When('I add the product to my cart', async function (this: CustomWorld) {
+  this.messages.push(await this.productPage.addToCart());
 });
 
 Then(

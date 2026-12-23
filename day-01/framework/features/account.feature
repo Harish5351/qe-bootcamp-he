@@ -4,78 +4,80 @@ Feature: Customer account
     Given I launch the store
 
   @planned @regression @account @TC-038
-  Scenario: Visitor can sign up
+  Scenario: Verify visitor can sign up
     When I sign up with a new username
-    Then I am told that the sign up was successful
+    Then I see the "sign up successful" message
     And I am offered the choice to log in or sign up
 
   @planned @regression @account @TC-039
-  Scenario Outline: Sign up is rejected when details are missing: <missing>
+  Scenario Outline: Verify sign up is rejected when <condition>
     When I sign up without <missing>
-    Then I am told to fill in the username and password
+    Then I see the "missing account details" message
 
     Examples:
-      | missing               |
-      | username              |
-      | password              |
-      | username and password |
+      | condition              | missing               |
+      | the username is empty  | username              |
+      | the password is empty  | password              |
+      | both details are empty | username and password |
 
   @planned @regression @account @TC-040
-  Scenario: Sign up is rejected for a username that is taken
+  Scenario: Verify sign up is rejected for a username that is taken
     When I sign up with a username that is taken
-    Then I am told that the user already exists
+    Then I see the "username taken" message
 
   @regression @account @smoke-candidate @TC-041
-  Scenario: Customer can log in
+  Scenario: Verify customer can log in with correct details
     When I log in with my account
     Then I am welcomed by my username
     And I am offered the choice to log out
 
   @planned @regression @account @TC-042
-  Scenario: Customer stays logged in after a page reload
+  Scenario: Verify customer stays logged in after reloading the page
     Given I log in with my account
+    And I am welcomed by my username
     When I reload the page
     Then I am welcomed by my username
 
   @planned @regression @account @TC-043
-  Scenario Outline: Log in is rejected when details are missing: <missing>
+  Scenario Outline: Verify log in is rejected when <condition>
     When I log in without <missing>
-    Then I am told to fill in the username and password
+    Then I see the "missing account details" message
 
     Examples:
-      | missing               |
-      | username              |
-      | password              |
-      | username and password |
+      | condition              | missing               |
+      | the username is empty  | username              |
+      | the password is empty  | password              |
+      | both details are empty | username and password |
 
   @planned @regression @account @TC-044
-  Scenario: Log in is rejected for an unknown username
+  Scenario: Verify log in is rejected for an unknown username
     When I log in with an unknown username
-    Then I am told that the user does not exist
+    Then I see the "unknown username" message
 
   @planned @regression @account @TC-045
-  Scenario: Log in is rejected for a wrong password
+  Scenario: Verify log in is rejected for a wrong password
     When I log in with a wrong password
-    Then I am told that the password is wrong
+    Then I see the "wrong password" message
 
   @planned @regression @account @TC-046
-  Scenario Outline: Log in checks upper and lower case: <detail>
+  Scenario Outline: Verify log in is rejected when the <detail> is in the wrong case
     When I log in with my <detail> in the wrong case
-    Then I am told that <reason>
+    Then I see the "<message>" message
 
     Examples:
-      | detail   | reason                  |
-      | username | the user does not exist |
-      | password | the password is wrong   |
+      | detail   | message          |
+      | username | unknown username |
+      | password | wrong password   |
 
   @planned @regression @account @TC-047
-  Scenario: Customer can log out
+  Scenario: Verify customer can log out
     Given I log in with my account
+    And I am welcomed by my username
     When I log out
     Then I am on the home page
     And I am offered the choice to log in or sign up
 
   @planned @regression @account @TC-048
-  Scenario: Closing sign up does not create an account
+  Scenario: Verify closing sign up does not create an account
     When I close sign up without submitting it
     Then I am offered the choice to log in or sign up

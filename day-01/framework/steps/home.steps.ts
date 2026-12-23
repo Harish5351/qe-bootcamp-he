@@ -1,10 +1,6 @@
-import { Given, Then } from '@cucumber/cucumber';
+import { Then } from '@cucumber/cucumber';
 import type { Product } from '../pages/HomePage';
 import type { CustomWorld } from '../support/world';
-
-Given('I launch the store', async function (this: CustomWorld) {
-  await this.homePage.open();
-});
 
 Then('the product categories are displayed', async function (this: CustomWorld) {
   await this.homePage.expectCategories(this.data.get<string[]>('categories'));
