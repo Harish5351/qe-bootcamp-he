@@ -15,6 +15,8 @@ Project: DemoBlaze-07-HE (DMHE). The work was done with Claude Code.
 | 7. Create a test plan and an execution | Done |
 | 8. Execute the tests and record the results | Done, 9 of 9 passed |
 
+The full session is in [session-export.md](session-export.md). Private details were removed and long results shortened.
+
 ## IDs
 
 | Epic | Stories |
